@@ -76,10 +76,11 @@ section h2 { margin: 0 0 8px; font-size: 1.6rem; }
 
 /* ---------- Button ---------- */
 .btn {
-  appearance: none; cursor: pointer;
+  display: inline-block; appearance: none; cursor: pointer;
   background: var(--accent); color: var(--accent-contrast);
   border: 2px solid var(--accent); border-radius: var(--radius);
-  padding: 11px 20px; font: 600 1rem/1 inherit; font-family: inherit;
+  padding: 11px 20px; font: 600 1rem/1.65 inherit; font-family: inherit;
+  text-align: center; text-decoration: none;
 }
 .btn:hover { filter: brightness(1.08); }
 
