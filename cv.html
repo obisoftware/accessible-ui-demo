@@ -3,107 +3,73 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Accessible UI Patterns – Joseph Anayo Obinna</title>
-  <meta name="description" content="Clean, semantic and keyboard-accessible UI patterns: accordion, modal dialog and validated form, built with plain HTML, CSS and JavaScript.">
+  <title>CV – Joseph Anayo Obinna</title>
+  <meta name="description" content="Professional profile and accessibility-focused frontend work by Joseph Anayo Obinna.">
   <link rel="stylesheet" href="styles.css">
-  <script src="script.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
 
   <header class="site-header">
     <div class="container">
-      <h1>Accessible UI Patterns</h1>
-      <p>Three small components built with semantic HTML, clean code and full keyboard support. Put your mouse aside and try them with <kbd>Tab</kbd>, <kbd>Enter</kbd>, <kbd>Space</kbd> and <kbd>Esc</kbd>.</p>
-      <nav aria-label="Demos">
+      <h1>Joseph Anayo Obinna</h1>
+      <p class="site-intro">Frontend development focused on semantic HTML, accessible interactions, and responsive interfaces.</p>
+      <nav class="site-nav" aria-label="Main navigation">
         <ul class="nav-list">
-          <li><a href="#accordion">Accordion</a></li>
-          <li><a href="#dialog">Dialog</a></li>
-          <li><a href="#form">Form</a></li>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#principles">What I do</a></li>
+          <li><a href="index.html#accordion">Accordion demo</a></li>
+          <li><a href="index.html#dialog">Dialog demo</a></li>
+          <li><a href="index.html#form">Form demo</a></li>
+          <li><a href="cv.html" aria-current="page">CV</a></li>
+          <li><a class="btn" href="https://github.com/obisoftware">GitHub profile</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
-  <main id="main" class="container">
+  <main id="main" class="container cv-main">
+    <article aria-labelledby="profile-title">
+      <section class="cv-section" aria-labelledby="profile-title">
+        <h2 id="profile-title">Professional profile</h2>
+        <p>I build web interfaces with a focus on clear structure, keyboard access, and layouts that work across screen sizes. This site demonstrates those practices using native HTML controls and plain CSS and JavaScript.</p>
+      </section>
 
-    <!-- 1. Accordion -->
-    <section id="accordion" aria-labelledby="accordion-title">
-      <h2 id="accordion-title">1. Accordion</h2>
-      <p class="lead">Each header is a real <code>&lt;button&gt;</code>, so it is focusable and works with Enter and Space. State is exposed with <code>aria-expanded</code>. Use <kbd>↑</kbd> <kbd>↓</kbd> <kbd>Home</kbd> <kbd>End</kbd> to move between headers.</p>
+      <section class="cv-section" aria-labelledby="focus-title">
+        <h2 id="focus-title">Areas of focus</h2>
+        <ul class="strength-list">
+          <li>Semantic HTML and accessible page structure</li>
+          <li>Keyboard-friendly interactive components</li>
+          <li>Accessible forms, labels, and validation feedback</li>
+          <li>Responsive layouts and clear focus indicators</li>
+        </ul>
+      </section>
 
-      <div class="accordion" data-accordion>
-        <h3>
-          <button type="button" class="accordion__trigger" id="acc-btn-1" aria-expanded="false" aria-controls="acc-panel-1">Semantic HTML</button>
-        </h3>
-        <div class="accordion__panel" id="acc-panel-1" role="region" aria-labelledby="acc-btn-1" hidden>
-          <p>Landmarks (<code>header</code>, <code>nav</code>, <code>main</code>, <code>footer</code>) and a single logical heading order let screen reader users jump around the page.</p>
+      <section class="cv-section" aria-labelledby="work-title">
+        <h2 id="work-title">Selected work</h2>
+        <div class="work-card">
+          <h3>Accessible UI Patterns</h3>
+          <p>A small, dependency-free demonstration of an accordion, modal dialog, and validated form, with responsive styling and keyboard support.</p>
+          <a class="btn" href="index.html">Explore the live demos</a>
         </div>
+      </section>
 
-        <h3>
-          <button type="button" class="accordion__trigger" id="acc-btn-2" aria-expanded="false" aria-controls="acc-panel-2">Keyboard access</button>
-        </h3>
-        <div class="accordion__panel" id="acc-panel-2" role="region" aria-labelledby="acc-btn-2" hidden>
-          <p>Every control is reachable in a sensible tab order, has a visible focus ring, and never traps the user.</p>
-        </div>
-
-        <h3>
-          <button type="button" class="accordion__trigger" id="acc-btn-3" aria-expanded="false" aria-controls="acc-panel-3">Clean code</button>
-        </h3>
-        <div class="accordion__panel" id="acc-panel-3" role="region" aria-labelledby="acc-btn-3" hidden>
-          <p>HTML, CSS and JavaScript live in separate files. The script uses small single-purpose functions and no global variables.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. Dialog -->
-    <section id="dialog" aria-labelledby="dialog-title">
-      <h2 id="dialog-title">2. Modal dialog</h2>
-      <p class="lead">Built on the native <code>&lt;dialog&gt;</code> element. Focus moves inside when it opens, stays trapped while it is open, <kbd>Esc</kbd> closes it, and focus returns to the button that opened it.</p>
-
-      <button type="button" class="btn" data-dialog-open="demo-dialog">Open dialog</button>
-
-      <dialog id="demo-dialog" aria-labelledby="demo-dialog-title">
-        <h3 id="demo-dialog-title">Keyboard friendly</h3>
-        <p>Press <kbd>Esc</kbd> or use the button below to close me. Notice that focus goes back to where you were.</p>
-        <button type="button" class="btn" data-dialog-close>Close</button>
-      </dialog>
-    </section>
-
-    <!-- 3. Form -->
-    <section id="form" aria-labelledby="form-title">
-      <h2 id="form-title">3. Validated form</h2>
-      <p class="lead">Visible labels, helpful hints, and errors announced to screen readers. On a failed submit, focus moves to an error summary with links to each problem.</p>
-
-      <div id="error-summary" class="error-summary" tabindex="-1" hidden>
-        <h3 id="error-summary-title">Please fix the following</h3>
-        <ul id="error-list"></ul>
-      </div>
-
-      <form id="contact-form" novalidate>
-        <div class="field">
-          <label for="name">Full name</label>
-          <input type="text" id="name" name="name" autocomplete="name" required aria-describedby="name-error">
-          <p class="field__error" id="name-error"></p>
-        </div>
-
-        <div class="field">
-          <label for="email">Email address</label>
-          <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-hint email-error">
-          <p class="field__hint" id="email-hint">We will only use this to reply to you.</p>
-          <p class="field__error" id="email-error"></p>
-        </div>
-
-        <button type="submit" class="btn">Send message</button>
-      </form>
-
-      <p id="form-status" class="form-status" role="status"></p>
-    </section>
+      <section class="cv-section" id="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title">Contact and profile</h2>
+        <p>View my projects and profile on <a href="https://github.com/obisoftware">GitHub</a>.</p>
+      </section>
+    </article>
   </main>
 
   <footer class="site-footer">
     <div class="container">
-      <p>Built by <a href="https://github.com/obisoftware">Joseph Anayo Obinna</a>. Read the source in <code>index.html</code>, <code>styles.css</code> and <code>script.js</code>.</p>
+      <p>Joseph Anayo Obinna</p>
+      <nav aria-label="Footer navigation">
+        <ul class="footer-list">
+          <li><a href="index.html">Back to the accessibility demos</a></li>
+          <li><a href="https://github.com/obisoftware">GitHub profile</a></li>
+        </ul>
+      </nav>
     </div>
   </footer>
 </body>

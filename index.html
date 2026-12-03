@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Accessible UI Patterns – Joseph Anayo Obinna</title>
-  <meta name="description" content="Clean, semantic and keyboard-accessible UI patterns: accordion, modal dialog and validated form, built with plain HTML, CSS and JavaScript.">
+  <meta name="description" content="Examples of semantic HTML, keyboard-friendly interactions, accessible forms, and responsive design by Joseph Anayo Obinna.">
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
 </head>
@@ -14,9 +14,10 @@
   <header class="site-header">
     <div class="container">
       <h1>Accessible UI Patterns</h1>
-      <p>Three small components built with semantic HTML, clean code and full keyboard support. Put your mouse aside and try them with <kbd>Tab</kbd>, <kbd>Enter</kbd>, <kbd>Space</kbd> and <kbd>Esc</kbd>.</p>
-      <nav aria-label="Demos">
+      <p class="site-intro">Practical examples of semantic HTML, keyboard-friendly interactions, and responsive interfaces built with plain HTML, CSS, and JavaScript.</p>
+      <nav class="site-nav" aria-label="Main navigation">
         <ul class="nav-list">
+          <li><a href="#principles">What I do</a></li>
           <li><a href="#accordion">Accordion</a></li>
           <li><a href="#dialog">Dialog</a></li>
           <li><a href="#form">Form</a></li>
@@ -27,54 +28,78 @@
   </header>
 
   <main id="main" class="container">
+    <section id="principles" aria-labelledby="principles-title">
+      <h2 id="principles-title">What I do</h2>
+      <p class="lead">I build interfaces that are understandable, operable, and comfortable to use across devices.</p>
 
-    <!-- 1. Accordion -->
+      <div class="feature-grid">
+        <article class="feature-card">
+          <h3>Semantic HTML</h3>
+          <p>Use landmarks, meaningful headings, native links and buttons, and labeled form controls so content has a clear structure.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Keyboard interaction</h3>
+          <p>Keep controls reachable in a logical order, make interactions work without a mouse, and show a clear focus indicator.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Accessible states</h3>
+          <p>Expose expanded, error, and status information to assistive technology while keeping visible feedback clear.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Responsive design</h3>
+          <p>Let layouts adapt to narrow screens, allow content to reflow, and keep touch targets comfortable to activate.</p>
+        </article>
+      </div>
+
+      <aside class="explore-note" aria-label="Keyboard test instructions">
+        <p>Try the page without a mouse: press <kbd>Tab</kbd> and <kbd>Shift</kbd> + <kbd>Tab</kbd> to move through controls, <kbd>Enter</kbd> or <kbd>Space</kbd> to activate them, and <kbd>Esc</kbd> to close the dialog.</p>
+      </aside>
+    </section>
+
     <section id="accordion" aria-labelledby="accordion-title">
       <h2 id="accordion-title">1. Accordion</h2>
-      <p class="lead">Each header is a real <code>&lt;button&gt;</code>, so it is focusable and works with Enter and Space. State is exposed with <code>aria-expanded</code>. Use <kbd>↑</kbd> <kbd>↓</kbd> <kbd>Home</kbd> <kbd>End</kbd> to move between headers.</p>
+      <p class="lead">Each heading contains a real button. Its expanded state is announced, and arrow keys, <kbd>Home</kbd>, and <kbd>End</kbd> move between accordion buttons.</p>
 
       <div class="accordion" data-accordion>
         <h3>
-          <button type="button" class="accordion__trigger" id="acc-btn-1" aria-expanded="false" aria-controls="acc-panel-1">Semantic HTML</button>
+          <button type="button" class="accordion__trigger" id="acc-btn-1" aria-expanded="false" aria-controls="acc-panel-1">Semantic structure</button>
         </h3>
         <div class="accordion__panel" id="acc-panel-1" role="region" aria-labelledby="acc-btn-1" hidden>
-          <p>Landmarks (<code>header</code>, <code>nav</code>, <code>main</code>, <code>footer</code>) and a single logical heading order let screen reader users jump around the page.</p>
+          <p>Landmarks such as <code>header</code>, <code>nav</code>, <code>main</code>, and <code>footer</code> help people navigate. The heading hierarchy describes the content instead of just its appearance.</p>
         </div>
 
         <h3>
-          <button type="button" class="accordion__trigger" id="acc-btn-2" aria-expanded="false" aria-controls="acc-panel-2">Keyboard access</button>
+          <button type="button" class="accordion__trigger" id="acc-btn-2" aria-expanded="false" aria-controls="acc-panel-2">Keyboard support</button>
         </h3>
         <div class="accordion__panel" id="acc-panel-2" role="region" aria-labelledby="acc-btn-2" hidden>
-          <p>Every control is reachable in a sensible tab order, has a visible focus ring, and never traps the user.</p>
+          <p>Native buttons already respond to <kbd>Enter</kbd> and <kbd>Space</kbd>. The additional arrow-key navigation makes it quicker to move among these related controls.</p>
         </div>
 
         <h3>
-          <button type="button" class="accordion__trigger" id="acc-btn-3" aria-expanded="false" aria-controls="acc-panel-3">Clean code</button>
+          <button type="button" class="accordion__trigger" id="acc-btn-3" aria-expanded="false" aria-controls="acc-panel-3">Responsive and visible focus</button>
         </h3>
         <div class="accordion__panel" id="acc-panel-3" role="region" aria-labelledby="acc-btn-3" hidden>
-          <p>HTML, CSS and JavaScript live in separate files. The script uses small single-purpose functions and no global variables.</p>
+          <p>The accordion fills its available width, while spacing around controls and an inset focus ring keep the focused button visible even at narrow widths.</p>
         </div>
       </div>
     </section>
 
-    <!-- 2. Dialog -->
     <section id="dialog" aria-labelledby="dialog-title">
       <h2 id="dialog-title">2. Modal dialog</h2>
-      <p class="lead">Built on the native <code>&lt;dialog&gt;</code> element. Focus moves inside when it opens, stays trapped while it is open, <kbd>Esc</kbd> closes it, and focus returns to the button that opened it.</p>
+      <p class="lead">The native <code>&lt;dialog&gt;</code> provides modal behavior: focus stays in the dialog while it is open, <kbd>Esc</kbd> closes it, and focus returns to the opener.</p>
 
       <button type="button" class="btn" data-dialog-open="demo-dialog">Open dialog</button>
 
       <dialog id="demo-dialog" aria-labelledby="demo-dialog-title">
-        <h3 id="demo-dialog-title">Keyboard friendly</h3>
-        <p>Press <kbd>Esc</kbd> or use the button below to close me. Notice that focus goes back to where you were.</p>
-        <button type="button" class="btn" data-dialog-close>Close</button>
+        <h3 id="demo-dialog-title">Keyboard-friendly dialog</h3>
+        <p>Close this dialog with <kbd>Esc</kbd> or the button below. The page behind it is unavailable while the modal is open.</p>
+        <button type="button" class="btn" data-dialog-close>Close dialog</button>
       </dialog>
     </section>
 
-    <!-- 3. Form -->
     <section id="form" aria-labelledby="form-title">
       <h2 id="form-title">3. Validated form</h2>
-      <p class="lead">Visible labels, helpful hints, and errors announced to screen readers. On a failed submit, focus moves to an error summary with links to each problem.</p>
+      <p class="lead">Visible labels, helpful hints, and field-level errors are paired with a focused error summary when the form is submitted with invalid values.</p>
 
       <div id="error-summary" class="error-summary" tabindex="-1" hidden>
         <h3 id="error-summary-title">Please fix the following</h3>
@@ -84,27 +109,34 @@
       <form id="contact-form" novalidate>
         <div class="field">
           <label for="name">Full name</label>
-          <input type="text" id="name" name="name" autocomplete="name" required aria-describedby="name-error">
+          <input type="text" id="name" name="name" autocomplete="name" required aria-describedby="name-hint name-error">
+          <p class="field__hint" id="name-hint">Enter the name you would like to be addressed by.</p>
           <p class="field__error" id="name-error"></p>
         </div>
 
         <div class="field">
           <label for="email">Email address</label>
           <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-hint email-error">
-          <p class="field__hint" id="email-hint">We will only use this to reply to you.</p>
+          <p class="field__hint" id="email-hint">Use an address in the format name@example.com.</p>
           <p class="field__error" id="email-error"></p>
         </div>
 
         <button type="submit" class="btn">Send message</button>
       </form>
 
-      <p id="form-status" class="form-status" role="status"></p>
+      <p id="form-status" class="form-status" role="status" aria-live="polite" aria-atomic="true"></p>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container">
-      <p>Built by <a href="https://github.com/obisoftware">Joseph Anayo Obinna</a>. Read the source in <code>index.html</code>, <code>styles.css</code> and <code>script.js</code>.</p>
+      <p>Built by <a href="https://github.com/obisoftware">Joseph Anayo Obinna</a>. The form is a front-end demo and does not send messages.</p>
+      <nav aria-label="Footer navigation">
+        <ul class="footer-list">
+          <li><a href="cv.html">Visit my CV</a></li>
+          <li><a href="https://github.com/obisoftware">GitHub profile</a></li>
+        </ul>
+      </nav>
     </div>
   </footer>
 </body>
