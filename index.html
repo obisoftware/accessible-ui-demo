@@ -1,240 +1,110 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Joseph Anayo Obinna – Fullstack Developer CV</title>
-<meta name="description" content="CV of Joseph Anayo Obinna, a fullstack developer working with Laravel, React.js, Next.js, Express.js and PHP APIs, with a focus on accessible web interfaces.">
-<script>document.documentElement.classList.add('js');</script>
-<style>
-  :root {
-    --ink: #12263a;
-    --ink-soft: #c9d6e2;
-    --text: #1d2733;
-    --muted: #55606c;
-    --line: #d9e0e7;
-    --paper: #ffffff;
-    --bg: #eef2f5;
-    --accent: #0b5cad;
-    --accent-tint: #e4eefa;
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
-
-  .skip-link { position: absolute; left: 12px; top: -48px; background: var(--accent); color: #fff; padding: 10px 14px; border-radius: 6px; z-index: 10; }
-  .skip-link:focus { top: 12px; }
-
-  a { color: var(--accent); text-underline-offset: 3px; }
-  a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
-
-  .cv { max-width: 960px; margin: 24px auto; background: var(--paper); border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
-
-  .cv__header { display: flex; gap: 22px; align-items: center; padding: 32px; background: var(--ink); color: #fff; }
-  .cv__avatar { flex-shrink: 0; width: 76px; height: 76px; border-radius: 50%; background: var(--accent-tint); color: var(--ink); display: grid; place-items: center; font: 700 28px/1 Georgia, serif; }
-  .cv__name { margin: 0; font: 700 clamp(26px, 5vw, 36px)/1.15 Georgia, "Times New Roman", serif; }
-  .cv__role { margin: 6px 0 0; color: var(--ink-soft); }
-
-  .cv__body { display: grid; grid-template-columns: 1fr 2fr; gap: 32px; padding: 32px; }
-  .cv__section-title { margin: 0 0 12px; padding-left: 10px; border-left: 4px solid var(--accent); font: 700 19px/1.3 Georgia, serif; color: var(--ink); }
-  .cv__block { margin-bottom: 28px; }
-  .cv__block:last-child { margin-bottom: 0; }
-
-  .cv__contact { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; font-size: 15px; overflow-wrap: anywhere; }
-  .cv__contact b { display: block; font-size: 13px; color: var(--muted); font-weight: 600; }
-
-  .cv__skills h3 { margin: 14px 0 6px; font-size: 14px; color: var(--muted); font-weight: 600; }
-  .cv__tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
-  .cv__tag { background: var(--accent-tint); color: var(--ink); padding: 4px 11px; border-radius: 999px; font-size: 14px; }
-
-  .cv__job { margin-bottom: 22px; }
-  .cv__job h3 { margin: 0; font-size: 17px; color: var(--ink); }
-  .cv__meta { margin: 2px 0 8px; color: var(--muted); font-size: 14px; }
-  .cv__job ul, .cv__project ul { margin: 0; padding-left: 20px; }
-  .cv__job li, .cv__project li { margin-bottom: 4px; }
-  .cv__project { margin-bottom: 16px; }
-  .cv__project h3 { margin: 0 0 4px; font-size: 16px; color: var(--ink); }
-  .cv__project p { margin: 0; }
-
-  .cv__button { margin-top: 24px; padding: 11px 20px; border: 0; border-radius: 8px; background: var(--accent); color: #fff; font: 600 15px/1 inherit; font-family: inherit; cursor: pointer; }
-  .cv__button:hover { background: #094a8d; }
-
-  /* Skeleton loader */
-  .cv__skeleton { display: none; }
-  .js .cv__skeleton { display: block; }
-  .js .cv__content { display: none; }
-  .js.is-ready .cv__skeleton { display: none; }
-  .js.is-ready .cv__content { display: block; }
-  .skeleton { position: relative; overflow: hidden; background: #e3e8ed; border-radius: 6px; }
-  .skeleton::after { content: ""; position: absolute; inset: 0; transform: translateX(-100%); background: linear-gradient(90deg, transparent, rgba(255,255,255,.8), transparent); animation: shimmer 1.4s infinite; }
-  @keyframes shimmer { to { transform: translateX(100%); } }
-  .sk-head { display: flex; gap: 22px; align-items: center; padding: 32px; background: #dde3e9; }
-  .sk-avatar { width: 76px; height: 76px; border-radius: 50%; flex-shrink: 0; }
-  .sk-line { height: 14px; margin-top: 10px; }
-  .sk-title { height: 28px; width: 60%; margin: 0; }
-  .sk-sub { height: 16px; width: 40%; }
-  .sk-tag { height: 26px; width: 84px; border-radius: 999px; display: inline-block; margin: 0 6px 6px 0; }
-
-  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
-
-  @media (max-width: 680px) {
-    .cv { margin: 0; border-radius: 0; border-left: 0; border-right: 0; }
-    .cv__body { grid-template-columns: 1fr; padding: 24px 20px; }
-    .cv__header, .sk-head { flex-direction: column; align-items: flex-start; padding: 24px 20px; }
-  }
-  @media (prefers-reduced-motion: reduce) { .skeleton::after { animation: none; } }
-
-  @media print {
-    body { background: #fff; font-size: 12px; }
-    .cv { margin: 0; border: 0; border-radius: 0; }
-    .skip-link, .cv__button, .cv__skeleton { display: none !important; }
-    .js .cv__content { display: block !important; }
-    .cv__header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    .cv__body { padding: 20px; gap: 24px; }
-    .cv__job, .cv__project { break-inside: avoid; }
-  }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Accessible UI Patterns – Joseph Anayo Obinna</title>
+  <meta name="description" content="Clean, semantic and keyboard-accessible UI patterns: accordion, modal dialog and validated form, built with plain HTML, CSS and JavaScript.">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to CV content</a>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
-<main id="main" class="cv" aria-busy="true" aria-label="CV of Joseph Anayo Obinna">
-
-  <!-- Skeleton shown while the CV loads (only when JavaScript is on) -->
-  <div class="cv__skeleton" aria-hidden="true">
-    <div class="sk-head">
-      <div class="skeleton sk-avatar"></div>
-      <div style="flex:1">
-        <div class="skeleton sk-title"></div>
-        <div class="skeleton sk-sub sk-line"></div>
-      </div>
+  <header class="site-header">
+    <div class="container">
+      <h1>Accessible UI Patterns</h1>
+      <p>Three small components built with semantic HTML, clean code and full keyboard support. Put your mouse aside and try them with <kbd>Tab</kbd>, <kbd>Enter</kbd>, <kbd>Space</kbd> and <kbd>Esc</kbd>.</p>
+      <nav aria-label="Demos">
+        <ul class="nav-list">
+          <li><a href="#accordion">Accordion</a></li>
+          <li><a href="#dialog">Dialog</a></li>
+          <li><a href="#form">Form</a></li>
+        </ul>
+      </nav>
     </div>
-    <div class="cv__body">
-      <div>
-        <div class="skeleton sk-line" style="width:50%"></div>
-        <div class="skeleton sk-line"></div>
-        <div class="skeleton sk-line"></div>
-        <div style="margin-top:24px">
-          <span class="skeleton sk-tag"></span><span class="skeleton sk-tag"></span><span class="skeleton sk-tag"></span>
+  </header>
+
+  <main id="main" class="container">
+
+    <!-- 1. Accordion -->
+    <section id="accordion" aria-labelledby="accordion-title">
+      <h2 id="accordion-title">1. Accordion</h2>
+      <p class="lead">Each header is a real <code>&lt;button&gt;</code>, so it is focusable and works with Enter and Space. State is exposed with <code>aria-expanded</code>. Use <kbd>↑</kbd> <kbd>↓</kbd> <kbd>Home</kbd> <kbd>End</kbd> to move between headers.</p>
+
+      <div class="accordion" data-accordion>
+        <h3>
+          <button type="button" class="accordion__trigger" id="acc-btn-1" aria-expanded="false" aria-controls="acc-panel-1">Semantic HTML</button>
+        </h3>
+        <div class="accordion__panel" id="acc-panel-1" role="region" aria-labelledby="acc-btn-1" hidden>
+          <p>Landmarks (<code>header</code>, <code>nav</code>, <code>main</code>, <code>footer</code>) and a single logical heading order let screen reader users jump around the page.</p>
+        </div>
+
+        <h3>
+          <button type="button" class="accordion__trigger" id="acc-btn-2" aria-expanded="false" aria-controls="acc-panel-2">Keyboard access</button>
+        </h3>
+        <div class="accordion__panel" id="acc-panel-2" role="region" aria-labelledby="acc-btn-2" hidden>
+          <p>Every control is reachable in a sensible tab order, has a visible focus ring, and never traps the user.</p>
+        </div>
+
+        <h3>
+          <button type="button" class="accordion__trigger" id="acc-btn-3" aria-expanded="false" aria-controls="acc-panel-3">Clean code</button>
+        </h3>
+        <div class="accordion__panel" id="acc-panel-3" role="region" aria-labelledby="acc-btn-3" hidden>
+          <p>HTML, CSS and JavaScript live in separate files. The script uses small single-purpose functions and no global variables.</p>
         </div>
       </div>
-      <div>
-        <div class="skeleton sk-line" style="width:40%"></div>
-        <div class="skeleton sk-line" style="width:100%"></div>
-        <div class="skeleton sk-line" style="width:90%"></div>
-        <div class="skeleton sk-line" style="width:70%;margin-top:28px"></div>
-        <div class="skeleton sk-line" style="width:100%"></div>
-        <div class="skeleton sk-line" style="width:85%"></div>
+    </section>
+
+    <!-- 2. Dialog -->
+    <section id="dialog" aria-labelledby="dialog-title">
+      <h2 id="dialog-title">2. Modal dialog</h2>
+      <p class="lead">Built on the native <code>&lt;dialog&gt;</code> element. Focus moves inside when it opens, stays trapped while it is open, <kbd>Esc</kbd> closes it, and focus returns to the button that opened it.</p>
+
+      <button type="button" class="btn" data-dialog-open="demo-dialog">Open dialog</button>
+
+      <dialog id="demo-dialog" aria-labelledby="demo-dialog-title">
+        <h3 id="demo-dialog-title">Keyboard friendly</h3>
+        <p>Press <kbd>Esc</kbd> or use the button below to close me. Notice that focus goes back to where you were.</p>
+        <button type="button" class="btn" data-dialog-close>Close</button>
+      </dialog>
+    </section>
+
+    <!-- 3. Form -->
+    <section id="form" aria-labelledby="form-title">
+      <h2 id="form-title">3. Validated form</h2>
+      <p class="lead">Visible labels, helpful hints, and errors announced to screen readers. On a failed submit, focus moves to an error summary with links to each problem.</p>
+
+      <div id="error-summary" class="error-summary" tabindex="-1" hidden>
+        <h3 id="error-summary-title">Please fix the following</h3>
+        <ul id="error-list"></ul>
       </div>
+
+      <form id="contact-form" novalidate>
+        <div class="field">
+          <label for="name">Full name</label>
+          <input type="text" id="name" name="name" autocomplete="name" required aria-describedby="name-error">
+          <p class="field__error" id="name-error"></p>
+        </div>
+
+        <div class="field">
+          <label for="email">Email address</label>
+          <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-hint email-error">
+          <p class="field__hint" id="email-hint">We will only use this to reply to you.</p>
+          <p class="field__error" id="email-error"></p>
+        </div>
+
+        <button type="submit" class="btn">Send message</button>
+      </form>
+
+      <p id="form-status" class="form-status" role="status"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Built by <a href="https://github.com/obisoftware">Joseph Anayo Obinna</a>. Read the source in <code>index.html</code>, <code>styles.css</code> and <code>script.js</code>.</p>
     </div>
-  </div>
-
-  <!-- Real CV -->
-  <div class="cv__content">
-    <header class="cv__header">
-      <div class="cv__avatar" aria-hidden="true">JO</div>
-      <div>
-        <h1 class="cv__name">Joseph Anayo Obinna</h1>
-        <p class="cv__role">Fullstack Developer: Laravel, React.js, Next.js, Express.js</p>
-      </div>
-    </header>
-
-    <div class="cv__body">
-      <aside aria-label="Contact details and skills">
-        <section class="cv__block" aria-labelledby="contact-title">
-          <h2 class="cv__section-title" id="contact-title">Contact</h2>
-          <ul class="cv__contact">
-            <li><b>Address</b>56 Adegbayi Street, along Old Ife Road, Ibadan, Oyo State, Nigeria</li>
-            <li><b>Phone</b><a href="tel:+2348039603920">08039603920</a><br><a href="tel:+2349035823264">09035823264</a></li>
-            <li><b>Email</b><a href="mailto:josephanayo@gmail.com">josephanayo@gmail.com</a></li>
-            <li><b>GitHub</b><a href="https://github.com/obisoftware">github.com/obisoftware</a></li>
-          </ul>
-        </section>
-
-        <section class="cv__block cv__skills" aria-labelledby="skills-title">
-          <h2 class="cv__section-title" id="skills-title">Skills</h2>
-          <h3>Backend</h3>
-          <ul class="cv__tags"><li class="cv__tag">Laravel</li><li class="cv__tag">PHP</li><li class="cv__tag">PHP APIs</li><li class="cv__tag">Express.js</li></ul>
-          <h3>Frontend</h3>
-          <ul class="cv__tags"><li class="cv__tag">React.js</li><li class="cv__tag">Next.js</li><li class="cv__tag">Semantic HTML</li><li class="cv__tag">CSS</li></ul>
-          <h3>Accessibility</h3>
-          <ul class="cv__tags"><li class="cv__tag">Screen reader support</li><li class="cv__tag">Keyboard navigation</li></ul>
-          <h3>Workflow</h3>
-          <ul class="cv__tags"><li class="cv__tag">Git</li><li class="cv__tag">GitHub</li><li class="cv__tag">Team collaboration</li><li class="cv__tag">Clean code</li></ul>
-        </section>
-      </aside>
-
-      <div>
-        <section class="cv__block" aria-labelledby="profile-title">
-          <h2 class="cv__section-title" id="profile-title">Profile</h2>
-          <p>Fullstack developer who builds web applications with Laravel, React.js, Next.js, Express.js and PHP APIs. I write clean, maintainable code and build semantic, accessible interfaces that work for both screen reader and keyboard users. I collaborate with teams through Git and GitHub and deliver client projects from design to completion.</p>
-        </section>
-
-        <section class="cv__block" aria-labelledby="exp-title">
-          <h2 class="cv__section-title" id="exp-title">Experience</h2>
-          <article class="cv__job">
-            <h3>Fullstack Developer, Kirmela LTD</h3>
-            <p class="cv__meta">International company, part-time, present (contract renewed)</p>
-            <ul>
-              <li>Develop fullstack features for the company's web applications.</li>
-              <li>Write clean, well-structured code and collaborate with teammates through Git and GitHub.</li>
-              <li>Contract renewed, reflecting consistent delivery and trust.</li>
-            </ul>
-          </article>
-          <article class="cv__job">
-            <h3>Fullstack Developer, self-employed</h3>
-            <p class="cv__meta">Freelance team projects, present</p>
-            <ul>
-              <li>Work with a development team to design and build websites and web applications for clients.</li>
-              <li>Complete assigned tasks and push all work to shared Git repositories.</li>
-              <li>Build semantic, accessible websites that support keyboard navigation and assistive technologies.</li>
-            </ul>
-          </article>
-        </section>
-
-        <section class="cv__block" aria-labelledby="proj-title">
-          <h2 class="cv__section-title" id="proj-title">Projects</h2>
-          <article class="cv__project">
-            <h3>Real Estate Management System (in progress)</h3>
-            <p>Building a real estate management platform for a client, working with a development team.</p>
-          </article>
-          <article class="cv__project">
-            <h3>Aba Hotel and Suites</h3>
-            <p>Designed and developed the hotel's website with a team, focused on clear structure, usability and accessibility.</p>
-          </article>
-          <article class="cv__project">
-            <h3>DAS Foundation NGO</h3>
-            <p>Designed and developed the foundation's website with a team, delivering an accessible, easy-to-navigate online presence.</p>
-          </article>
-        </section>
-
-        <!-- Add an Education section here, for example:
-        <section class="cv__block" aria-labelledby="edu-title">
-          <h2 class="cv__section-title" id="edu-title">Education</h2>
-          <p>Qualification, Institution, Year</p>
-        </section>
-        -->
-
-        <button class="cv__button" type="button" id="print-btn">Save as PDF</button>
-      </div>
-    </div>
-  </div>
-
-  <p class="sr-only" role="status" aria-live="polite" id="cv-status">Loading CV, please wait.</p>
-</main>
-
-<script>
-  (function () {
-    var root = document.documentElement;
-    var main = document.getElementById('main');
-    var status = document.getElementById('cv-status');
-    var delay = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1200;
-    setTimeout(function () {
-      root.classList.add('is-ready');
-      main.setAttribute('aria-busy', 'false');
-      status.textContent = 'CV loaded.';
-    }, delay);
-    document.getElementById('print-btn').addEventListener('click', function () { window.print(); });
-  })();
-</script>
+  </footer>
 </body>
 </html>
